@@ -1,0 +1,270 @@
+{
+  "brand": {
+    "name": "NELLORE",
+    "sub": "PEST CONTROL",
+    "badge": "Enterprise"
+  },
+  "nav": {
+    "piping": "Piping System",
+    "calculator": "Estimator",
+    "finder": "Pest Finder",
+    "services": "Services",
+    "faq": "FAQ",
+    "bookCta": "Book Site Survey"
+  },
+  "hero": {
+    "eyebrow": "FLAGSHIP: PRE-CONSTRUCTION PIPING & DRIP SYSTEM",
+    "titleStart": "Sub-Slab Termite",
+    "titleHighlight": "Piping Defense",
+    "titleEnd": "Before You Pour Concrete.",
+    "lead": "Engineered for Nellore builders and homeowners. Our Reticulated Porous Piping System builds a permanent anti-termite barrier under your slab with external recharge ports—zero floor drilling, ever.",
+    "primaryCta": "Book Pre-Construction Piping Survey",
+    "secondaryCta": "Identify My Pest Problem",
+    "metric1Val": "25+ Yrs",
+    "metric1Label": "HDPE Pipe Lifespan",
+    "metric2Val": "0 Holes",
+    "metric2Label": "Post-Floor Drilling",
+    "metric3Val": "100%",
+    "metric3Label": "Uniform Drip Coverage",
+    "trust1": "IS-6313 Compliant Anti-Termite Protocol",
+    "trust2": "4.8★ Google Rated (184 Nellore Reviews)",
+    "waMsg": "Hi, I'm interested in Pre-Construction Termite Piping for my site.",
+    "cutawayTitle": "Reticulated Drip System Cutaway",
+    "stage1Title": "Pre-Slab Grid Laying",
+    "stage1Sub": "Before PCC / Flooring",
+    "stage1Desc": "Perforated HDPE pipes are anchored along plinth beams and internal grid lines before concrete pouring.",
+    "stage2Title": "Pressurized Drip Barrier",
+    "stage2Sub": "Uniform Soil Saturation",
+    "stage2Desc": "Termiticide is pumped via an external junction box, creating a continuous chemical shield beneath the entire slab.",
+    "stage3Title": "Zero-Drill 5-Yr Refill",
+    "stage3Sub": "Lifetime Marble Safety",
+    "stage3Desc": "Future recharging takes 30 minutes from outside the building—never drilling your Italian marble or granite."
+  },
+  "whyZero": {
+    "kicker": "ARCHITECTURAL PROOF",
+    "title": "Why 0 Holes? How External Recharging Saves Your Marble",
+    "desc": "Traditional anti-termite treatments wear off after 3–5 years, forcing technicians to drill 12mm holes along every wall of your finished Italian marble or granite floor. With our pre-construction reticulated pipe grid, the pipes stay permanently under the slab—and future refills happen cleanly from an exterior junction box."
+  },
+  "piping": {
+    "kicker": "ARCHITECTURAL & BUILDER SPECIFICATION",
+    "titleStart": "Why Engineers & Homeowners Choose",
+    "titleHighlight": "Reticulated Piping",
+    "sub": "Conventional anti-termite sprays fade in 3–5 years, forcing you to drill holes into expensive marble or granite. Our pre-construction drip network eliminates drilling forever.",
+    "steps": [
+      { "title": "Blueprints & Plinth Grid Mapping", "desc": "We inspect your structural drawing and map a 1.5m–2m spacing grid along every load-bearing wall, column, and bathroom sunken slab." },
+      { "title": "Heavy-Duty Perforated HDPE Network", "desc": "Pressure-compensated drip emitters prevent soil clogging and guarantee equal chemical flow from the first meter to the last." },
+      { "title": "Initial Charging & Pressure Certification", "desc": "Before flooring is laid, we pressure-test the entire circuit and charge the sub-slab soil with CIBRC-approved non-repellent termiticide." },
+      { "title": "Effortless 3–5 Year External Refills", "desc": "Our technician connects a motorized pump to your exterior junction box—recharging your entire home’s barrier in under 45 minutes." }
+    ],
+    "estKicker": "LIVE SYSTEM SIZER",
+    "estTitle": "Pre-Construction Piping Estimator",
+    "areaLabel": "Plinth / Ground Floor Area",
+    "stageLabel": "Current Construction Stage",
+    "stages": [
+      { "id": "excavation", "label": "Foundation / Plinth Filling", "timing": "Ideal Stage (100% Coverage)", "desc": "Soil is compacted & leveled before PCC/soling. Pipes sit directly in the sand bed for maximum sub-slab dispersion." },
+      { "id": "brickwork", "label": "Plinth Beam / Brickwork", "timing": "Great Stage (Perimeter + Grid)", "desc": "Internal trenches are cut neatly along plinth beams and room perimeters before final flooring PCC." },
+      { "id": "commercial", "label": "Multi-Unit / Commercial Slab", "timing": "Zoned Manifold Design", "desc": "Divided into independent pressurized zones with numbered stainless-steel external junction boxes." }
+    ],
+    "pipeNet": "Pipe Network",
+    "ports": "Ports",
+    "firstCharge": "1st Charge",
+    "certNote": "Includes pressure-test certificate & as-built diagram",
+    "visitNote": "Same-day site visit across Nellore, Gudur, Kavali & Naidupeta",
+    "quoteBtn": "Request Piping Quote",
+    "timelineTitle": "When is the right time to call us during construction?",
+    "timeline": [
+      { "label": "Plan approved" },
+      { "label": "Excavation done" },
+      { "label": "Call us here", "sub": "Before PCC / plinth", "hot": true },
+      { "label": "Plinth beam & backfill" },
+      { "label": "Walls & slab" },
+      { "label": "Finishing & handover" }
+    ],
+    "benefits": [
+      { "title": "Protection built into the structure", "desc": "The barrier sits where termites enter: around your foundation, from day one." },
+      { "title": "Re-chargeable for years", "desc": "External charging points let us top up the barrier later with zero digging or broken floors." },
+      { "title": "Even coverage", "desc": "A planned pipe network spreads treatment uniformly along the whole plinth and footing line." },
+      { "title": "Smarter than fixing damage later", "desc": "Doing it during construction avoids the cost and mess of drilling a finished home." }
+    ]
+  },
+  "wizard": {
+    "kicker": "GUIDED SOLUTION FINDER",
+    "title": "Not Sure What You Need? Let Us Guide You",
+    "sub": "Answer 2–3 quick questions and we’ll recommend the exact treatment, urgency, and next steps.",
+    "stepOf": "Step {{n}} of 3",
+    "recLabel": "Recommendation",
+    "recForYou": "Recommended For You",
+    "qStage": "What best describes your property?",
+    "qStageSub": "This tells us whether to protect it before, or treat it after, construction.",
+    "newBuild": "I’m constructing a new building",
+    "newBuildSub": "Foundation not yet cast, or plinth work has just begun.",
+    "mostRec": "Most Recommended",
+    "existingBuild": "It’s already built",
+    "existingBuildSub": "I’m dealing with pests in an existing home, shop, or office.",
+    "qPest": "Which pest are you dealing with?",
+    "qPestSub": "Pick the closest match. Not sure? Choose “Not Sure” to send us a photo on WhatsApp.",
+    "qSev": "How bad is it right now?",
+    "qSevSub": "This helps us suggest the right treatment intensity and urgency.",
+    "pests": {
+      "termites": "Termites",
+      "cockroaches": "Cockroaches",
+      "ants": "Ants",
+      "rodents": "Rats & Mice",
+      "bedbugs": "Bed Bugs",
+      "fleas": "Fleas & Mites",
+      "wasps": "Hornets & Wasps",
+      "spiders": "Spiders",
+      "unknown": "Not Sure"
+    },
+    "sev": {
+      "spotted": { "title": "Just a few", "desc": "Spotted occasionally, early stage", "tag": "Early", "urg": "Early stage: easiest and most cost-effective to fix" },
+      "regular": { "title": "Seeing them regularly", "desc": "Daily or weekly sightings", "tag": "Moderate", "urg": "Recommended: Book a visit this week" },
+      "heavy": { "title": "Heavy infestation", "desc": "Spreading fast or causing damage", "tag": "Urgent", "urg": "Priority: Call or WhatsApp us today" }
+    },
+    "preSlabBadge": "Best done before your slab is cast",
+    "unknownTitle": "Instant Photo Identification",
+    "unknownDesc": "Snap a quick photo of the insect, mud tube, or damage and send it to our Nellore specialists on WhatsApp.",
+    "bookThis": "Book This Service",
+    "waUs": "WhatsApp Us",
+    "details": "Full Service Details",
+    "startOver": "Start Over",
+    "back": "Back"
+  },
+  "services": {
+    "kicker": "COMPLETE PROTECTION SUITE",
+    "title": "Enterprise Pest & Structural Defense",
+    "sub": "Pre-construction piping is our flagship service. Expand below to explore all 10 specialized treatments.",
+    "showAll": "View All 10 Pest Control Services",
+    "collapse": "Show Flagship & Top Services Only",
+    "protocolLink": "Protocol",
+    "filters": {
+      "all": "All 10 Services",
+      "structural": "Pre-Construction & Termites",
+      "crawling": "Crawling & Biting Pests",
+      "rodent-stinging": "Rodents & Stinging"
+    },
+    "modal": {
+      "turnaround": "Turnaround",
+      "warranty": "Warranty",
+      "safety": "Safety",
+      "signsTitle": "When You Need This",
+      "stepsTitle": "Our 4-Step Execution",
+      "bookBtn": "Book Inspection for This Service"
+    },
+    "items": {
+      "pre-construction-piping": { "name": "Pre-Construction Piping / Drip System Installation", "desc": "A permanent, re-chargeable reticulated pipe network built into your foundation before the slab is cast—zero floor drilling ever." },
+      "termite-treatment": { "name": "Termite Treatment (Anti-Termite Treatment)", "desc": "Complete pre- & post-construction soil barrier and wood-core protection to stop active termites and protect woodwork." },
+      "cockroach-extermination": { "name": "Cockroach Extermination", "desc": "Fast knock-down of active cockroach infestations in kitchens, bathrooms, and drains with domino gel baiting." },
+      "cockroach-control": { "name": "Cockroach Control (Preventive)", "desc": "Scheduled preventive protection so cockroaches never get established in kitchens, apartments, or food businesses." },
+      "ant-extermination": { "name": "Ant Extermination", "desc": "Trace trails to the nest, eliminate the queen & colony, and block entry points so ants stop coming back." },
+      "bed-bug-extermination": { "name": "Bed Bug Extermination", "desc": "Thorough two-visit treatment of mattresses, bed frames, and hiding spots to destroy adults and eggs." },
+      "flea-mite-extermination": { "name": "Flea and Mite Extermination", "desc": "ULV micro-misting with Insect Growth Regulators (IGR) for carpets, sofas, and pet areas." },
+      "hornet-wasp-extermination": { "name": "Hornet and Wasp Extermination", "desc": "Full-PPE safe removal of hornet and wasp nests from roofs, eaves, trees, and balconies." },
+      "rodent-extermination": { "name": "Rodent Extermination", "desc": "Tamper-proof bait stations, trapping, and structural entry proofing to remove rats and mice." },
+      "spider-extermination": { "name": "Spider Extermination", "desc": "High-reach web & egg-sac removal with exterior-interior perimeter barrier treatment." }
+    }
+  },
+  "trust": {
+    "kicker": "VERIFIED CREDENTIALS & REAL SITES",
+    "title": "Certified Protection Across Nellore",
+    "sub": "Click any certificate to inspect our compliance standards, or view real installation sites.",
+    "viewCert": "View Certificate",
+    "googleBadge": "4.8 ★ on Google (184 Reviews)"
+  },
+  "how": {
+    "kicker": "SIMPLE & TRANSPARENT",
+    "title": "How a Visit Works",
+    "sub": "No guesswork. You always know what happens next.",
+    "steps": [
+      { "title": "1. Call or Book", "desc": "Tell us about the pest or your construction stage, by call, WhatsApp, or the booking form." },
+      { "title": "2. Inspect", "desc": "We inspect the site, identify the problem or foundation grid, and explain it in plain language." },
+      { "title": "3. Treat / Install", "desc": "Trained technicians carry out the piping installation or treatment with clear safety instructions." },
+      { "title": "4. Follow Up", "desc": "We verify results and stay available whenever you need a top-up or return visit." }
+    ],
+    "why": [
+      { "title": "Construction-stage specialists", "desc": "Pre-construction piping is our core focus, not an afterthought." },
+      { "title": "Trained technicians", "desc": "Careful, tidy work from certified specialists who know the pests and the products." },
+      { "title": "Family & pet aware", "desc": "We explain precautions clearly so your household stays comfortable and safe." },
+      { "title": "Reliable scheduling", "desc": "On-time visits, and we coordinate seamlessly with your contractor on active sites." },
+      { "title": "Fix the cause, not just the symptom", "desc": "We trace nests, soil moisture, and entry points that let pests in." },
+      { "title": "Easy to reach", "desc": "Call, WhatsApp, or book online: we respond quickly and keep you informed." }
+    ],
+    "reviewsKicker": "CUSTOMER VOICES",
+    "reviewsTitle": "Verified Nellore Reviews"
+  },
+  "faq": {
+    "kicker": "GOOD TO KNOW",
+    "title": "Questions About Termite Piping & Services",
+    "items": [
+      { "q": "When is the right time for pre-construction piping?", "a": "During the foundation stage: after excavation and before the PCC / plinth concrete is cast. Call us as early as possible so we can plan around your construction schedule." },
+      { "q": "What’s the difference between piping and normal anti-termite treatment?", "a": "Normal treatment is applied to soil or walls at one point in time. Piping installs a permanent network inside the foundation with external charging points, so the barrier can be recharged years later without digging or breaking floors." },
+      { "q": "My house is already built. Can you still help?", "a": "Pre-construction piping is for buildings under construction. For existing buildings we offer Anti-Termite Treatment, which targets active termites and protects woodwork, walls, and floors." },
+      { "q": "Will it slow down my construction?", "a": "No. We schedule the pipe laying alongside your foundation work and coordinate directly with your contractor, so the impact on your timeline is kept minimal." },
+      { "q": "Is it safe for my family and pets?", "a": "We use CIBRC-approved products applied by trained technicians following label directions. We will walk you through any simple precautions that apply to your specific treatment." },
+      { "q": "What do I need to share for a quote?", "a": "Your building plan (if you have it), built-up area, number of floors, site location, and your expected excavation / PCC dates. A quick site photo on WhatsApp also helps." },
+      { "q": "Do you handle other pests too?", "a": "Yes. In addition to pre-construction piping and termites, we handle ants, bed bugs, cockroaches (extermination & preventive control), fleas and mites, hornets and wasps, rodents, and spiders." }
+    ]
+  },
+  "stats": {
+    "years": "Years of Experience",
+    "properties": "Properties Protected",
+    "piped": "Sites Piped Pre-Construction",
+    "rating": "Google Rating (184 Reviews)"
+  },
+  "booking": {
+    "title": "Request a Call-Back / Site Survey",
+    "sub": "Nellore Pest Control • Same-Day Confirmation",
+    "name": "Your Name / Builder Name",
+    "phone": "10-Digit Mobile Number",
+    "service": "Service Needed",
+    "property": "Property Type",
+    "area": "Built-up Area (sq. ft.)",
+    "floors": "Number of Floors",
+    "location": "Locality / Area",
+    "date": "Preferred Visit Date",
+    "notes": "Anything we should know? (Optional)",
+    "submit": "Send My Request",
+    "sending": "Sending...",
+    "successTitle": "Request Received!",
+    "waContinue": "Continue on WhatsApp",
+    "done": "Done"
+  },
+  "footer": {
+    "ctaKicker": "NELLORE & COASTAL ANDHRA PRADESH",
+    "ctaTitle": "Pouring a Foundation Soon or Facing an Active Infestation?",
+    "ctaSub": "Book our senior site engineer for a complimentary blueprint piping assessment or same-day pest inspection.",
+    "ctaBtn": "Schedule Free Site Visit",
+    "dispatch": "24/7 Dispatch Support"
+  },
+  "mobileBar": {
+    "call": "Call",
+    "whatsapp": "WhatsApp",
+    "quote": "Get Quote"
+  },
+  "drip": {
+    "title": "How the Pre-Construction Piping System Works",
+    "alt": "7-step animated diagram showing pre-construction anti-termite piping from pipe laying to termite blocking and 5-year external refills",
+    "stepCounter": "Step {{current}} of {{total}}",
+    "viewSide": "Side View",
+    "viewTop": "Top Plan",
+    "tapHint": "Tap diagram for next step",
+    "step1": "1. Pipes are laid in a grid on bare soil before concrete is poured.",
+    "step2": "2. The concrete floor is built over them. Only a small box stays outside.",
+    "step3": "3. We pump the anti-termite solution in through the exterior box.",
+    "step4": "4. The pipes release the solution evenly under the whole floor.",
+    "step5": "5. A continuous protective barrier now covers the entire floor area.",
+    "step6": "6. Termites can't get through. Your floor and woodwork stay safe.",
+    "step7": "7. Refill in 3–5 years using the same exterior box — zero floor drilling.",
+    "legend1": "1. Pipes",
+    "legend2": "2. Concrete Slab",
+    "legend3": "3. Exterior Box",
+    "legend4": "4. Sub-Slab Soil",
+    "colorSoil": "Soil",
+    "colorConcrete": "Concrete",
+    "colorPipe": "Pipes",
+    "colorChem": "Barrier",
+    "colorTermite": "Termites",
+    "compareNormal": "Normal Spray: Wears off in 3–5 yrs; requires drilling marble floors later.",
+    "comparePiping": "Piping System: Sealed under the slab; refills cleanly from outside."
+  }
+}

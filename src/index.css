@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --text-body: 1rem;
+  --text-small: 0.8125rem;
+}
+
+@layer base {
+  :root {
+    --brand-teal: #007973;
+    --brand-teal-light: #0d9488;
+    --brand-red: #e11d48;
+    --brand-dark: #060a0d;
+  }
+
+  html {
+    font-size: 100%;
+  }
+
+  body {
+    font-family: 'Inter', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
+    background-color: #060a0d;
+    color: #f1f5f9;
+    font-size: var(--text-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Indic script typography & shaping safety */
+  :lang(te) {
+    font-family: 'Noto Sans Telugu', sans-serif;
+    line-height: 1.8;
+  }
+  :lang(hi) {
+    font-family: 'Noto Sans Devanagari', sans-serif;
+    line-height: 1.7;
+  }
+  :lang(kn) {
+    font-family: 'Noto Sans Kannada', sans-serif;
+    line-height: 1.8;
+  }
+  :lang(ta) {
+    font-family: 'Noto Sans Tamil', sans-serif;
+    line-height: 1.8;
+  }
+
+  /* Prevent uppercase / wide tracking from breaking Indic conjunct glyphs */
+  :lang(te) .uppercase,
+  :lang(hi) .uppercase,
+  :lang(kn) .uppercase,
+  :lang(ta) .uppercase {
+    text-transform: none;
+    letter-spacing: normal;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Noto Sans Telugu', 'Noto Sans Devanagari', 'Noto Sans Kannada', 'Noto Sans Tamil', system-ui, sans-serif;
+  }
+
+  .font-mono-tech {
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* High-visibility keyboard focus rings */
+  :focus-visible {
+    outline: 2px solid #5eead4;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+}
+
+.bg-blueprint-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(20, 184, 166, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(20, 184, 166, 0.06) 1px, transparent 1px);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #060a0d;
+}
+::-webkit-scrollbar-thumb {
+  background: #134e4a;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0d9488;
+}
