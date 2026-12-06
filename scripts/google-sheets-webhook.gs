@@ -16,6 +16,13 @@ const OWNER_EMAIL = 'nellorepestcontrol.official@gmail.com';
 const SHEET_ID = '1gN3_Hfeq-Ras_dFEslBRZjvBVclKQROCU3AivfyNVmU';
 const SHEET_NAME = 'Leads';
 
+// Optional instant mobile push alerts (leave '' to skip):
+// 1. Free ntfy.sh app (install ntfy app on owner's phone & subscribe to your secret topic)
+const NTFY_TOPIC = '';
+// 2. Or Telegram Bot (create via @BotFather & get chat ID via @userinfobot)
+const TELEGRAM_BOT_TOKEN = '';
+const TELEGRAM_CHAT_ID = '';
+
 function doPost(e) {
   try {
     const ss = SpreadsheetApp.openById(SHEET_ID);
@@ -77,6 +84,36 @@ function doPost(e) {
 
     if (OWNER_EMAIL) {
       MailApp.sendEmail(OWNER_EMAIL, subject, body);
+    }
+
+    // Instant mobile push via ntfy.sh (if configured)
+    if (NTFY_TOPIC) {
+      UrlFetchApp.fetch(`https://ntfy.sh/${NTFY_TOPIC}`, {
+        method: 'post',
+        headers: {
+          Title: subject,
+          Priority: 'high',
+          Tags: 'bell,telephone_receiver',
+        },
+        payload: body,
+        muteHttpExceptions: true,
+      });
+    }
+
+    // Instant mobile push via Telegram Bot (if configured)
+    if (TELEGRAM_BOT_TOKEN && TELEGRAM_CHAT_ID) {
+      UrlFetchApp.fetch(
+        `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`,
+        {
+          method: 'post',
+          contentType: 'application/json',
+          payload: JSON.stringify({
+            chat_id: TELEGRAM_CHAT_ID,
+            text: `${subject}\n\n${body}`,
+          }),
+          muteHttpExceptions: true,
+        }
+      );
     }
 
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(
