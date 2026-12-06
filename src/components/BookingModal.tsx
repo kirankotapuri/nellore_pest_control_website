@@ -105,13 +105,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({
 
     try {
       const webhookUrl =
-        import.meta.env.VITE_N8N_WEBHOOK_URL || SITE_CONFIG.webhookUrl;
+        SITE_CONFIG.webhookUrl || import.meta.env.VITE_N8N_WEBHOOK_URL;
       if (webhookUrl) {
         const isGoogleScript = webhookUrl.includes('script.google.com');
         await fetch(webhookUrl, {
           method: 'POST',
           mode: isGoogleScript ? 'no-cors' : 'cors',
-          keepalive: true,
+          redirect: 'follow',
           headers: {
             'Content-Type': isGoogleScript ? 'text/plain;charset=utf-8' : 'application/json',
           },
@@ -120,8 +120,8 @@ export const BookingModal: React.FC<BookingModalProps> = ({
       }
       trackEvent('lead_submit', { service, property, lang: i18n.language });
       setSubmitted(true);
-    } catch {
-      // Fallback: still allow WhatsApp handoff if network request was blocked
+    } catch (err) {
+      console.error('Lead webhook error:', err);
       setSubmitted(true);
     } finally {
       setSubmitting(false);
@@ -213,12 +213,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({
                 {/* Honeypot anti-spam field */}
                 <input
                   type="text"
-                  name="website_url"
+                  name="npc_hp_check"
                   tabIndex={-1}
-                  autoComplete="off"
+                  autoComplete="new-password"
                   value={honeypot}
                   onChange={(e) => setHoneypot(e.target.value)}
-                  className="sr-only"
+                  style={{ position: 'absolute', left: '-9999px', opacity: 0, pointerEvents: 'none' }}
                   aria-hidden="true"
                 />
                 <div className="grid sm:grid-cols-2 gap-4">
