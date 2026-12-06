@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
-import { Play, Pause, ChevronLeft, ChevronRight, Layers, Grid } from 'lucide-react';
+import { Play, Pause, ChevronLeft, ChevronRight, Home, Grid } from 'lucide-react';
 
 const STEPS = ['laid', 'poured', 'pump', 'spread', 'barrier', 'blocked', 'refill'] as const;
 
@@ -15,7 +15,6 @@ export const DripExplainer: React.FC = () => {
 
   useEffect(() => {
     if (!playing || reduce) return;
-    // Pause slightly longer on step 5 (barrier) and step 7 (refill)
     const delay = step === 4 || step === 6 ? 4500 : 3400;
     const id = setTimeout(() => {
       setStep((s) => (s + 1) % STEPS.length);
@@ -43,7 +42,7 @@ export const DripExplainer: React.FC = () => {
               view === 'side' ? 'bg-teal-600 text-white' : 'text-slate-300 hover:text-white'
             }`}
           >
-            <Layers className="w-3.5 h-3.5" />
+            <Home className="w-3.5 h-3.5" />
             <span>{t('drip.viewSide')}</span>
           </button>
           <button
@@ -71,7 +70,7 @@ export const DripExplainer: React.FC = () => {
         />
       </div>
 
-      {/* Interactive SVG Canvas (Tap anywhere to advance 1 step) */}
+      {/* Interactive House Cutaway SVG */}
       <div
         onClick={advanceStep}
         title={t('drip.tapHint')}
@@ -79,45 +78,94 @@ export const DripExplainer: React.FC = () => {
       >
         {view === 'side' ? (
           <svg
-            viewBox="0 0 440 270"
+            viewBox="0 0 480 300"
             role="img"
             aria-label={t('drip.alt')}
             className="w-full h-auto select-none"
           >
-            {/* Sky / Room background */}
-            <rect x="0" y="0" width="440" height="270" rx="12" fill="#0b1218" />
+            <defs>
+              <linearGradient id="skyBg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#0b1724" />
+                <stop offset="100%" stopColor="#132638" />
+              </linearGradient>
+              <linearGradient id="soilEarth" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#5c3a21" />
+                <stop offset="100%" stopColor="#2e1b0e" />
+              </linearGradient>
+            </defs>
 
-            {/* 4. Sub-Slab Soil (Brown) */}
-            <rect x="64" y="160" width="356" height="96" rx="6" fill="#452c1e" />
+            {/* Sky Backdrop */}
+            <rect x="0" y="0" width="480" height="190" rx="12" fill="url(#skyBg)" />
 
-            {/* Barrier Zone (Step >= 4: barrier, blocked, refill) */}
+            {/* Ground / Sub-Slab Soil (Brown) */}
+            <rect x="0" y="190" width="480" height="110" rx="8" fill="url(#soilEarth)" />
+            {/* Grass Surface Line outside house */}
+            <rect x="0" y="186" width="110" height="6" fill="#15803d" />
+            <rect x="420" y="186" width="60" height="6" fill="#15803d" />
+
+            {/* Protective Chemical Barrier Zone under the House (Step >= 4) */}
             <motion.rect
-              x="76"
-              y="150"
-              width="332"
-              height="68"
-              rx="14"
+              x="105"
+              y="188"
+              width="320"
+              height="62"
+              rx="16"
               fill="#2dd4bf"
               initial={false}
-              animate={{ opacity: step >= 4 ? 0.28 : 0 }}
+              animate={{ opacity: step >= 4 ? 0.34 : 0 }}
               transition={{ duration: 0.8 }}
             />
 
-            {/* 2. Concrete Floor Slab + Wall (Grey) - appears at Step >= 1 */}
+            {/* 2. HOUSE STRUCTURE (Appears solidly at Step >= 1; faint blueprint outline at Step 0) */}
             <motion.g
               initial={false}
-              animate={{ opacity: step >= 1 ? 1 : 0.12 }}
+              animate={{ opacity: step >= 1 ? 1 : 0.18 }}
               transition={{ duration: 0.6 }}
             >
-              <rect x="64" y="122" width="356" height="28" rx="3" fill="#64748b" />
-              <rect x="64" y="114" width="356" height="8" rx="2" fill="#cbd5e1" />
-              {/* Left Exterior Wall */}
-              <rect x="64" y="34" width="22" height="88" fill="#475569" />
+              {/* Concrete Plinth Slab & Foundation */}
+              <rect x="106" y="168" width="318" height="22" rx="3" fill="#64748b" stroke="#94a3b8" strokeWidth="1.5" />
+              {/* Finished Interior Tile / Marble Floor */}
+              <rect x="114" y="160" width="302" height="8" rx="1" fill="#e2e8f0" />
+
+              {/* House Exterior Walls & Interior Cutaway */}
+              <rect x="114" y="72" width="302" height="88" fill="#1e293b" stroke="#cbd5e1" strokeWidth="3" />
+              {/* Left & Right Wall Thickness */}
+              <rect x="114" y="72" width="12" height="88" fill="#94a3b8" />
+              <rect x="404" y="72" width="12" height="88" fill="#94a3b8" />
+              {/* Interior Room Divider Wall */}
+              <rect x="260" y="82" width="6" height="78" fill="#475569" />
+
+              {/* Pitched House Roof */}
+              <polygon
+                points="96,74 265,14 434,74"
+                fill="#0f766e"
+                stroke="#5eead4"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              {/* Roof Ridge Detail */}
+              <polygon points="116,74 265,24 414,74" fill="#115e59" />
+
+              {/* Left Room: Window + Warm Light + Door */}
+              <rect x="148" y="96" width="44" height="36" rx="3" fill="#fef08a" fillOpacity="0.85" stroke="#cbd5e1" strokeWidth="2.5" />
+              <line x1="170" y1="96" x2="170" y2="132" stroke="#64748b" strokeWidth="2" />
+              <line x1="148" y1="114" x2="192" y2="114" stroke="#64748b" strokeWidth="2" />
+
+              {/* Wooden Door (shows woodwork inside home) */}
+              <rect x="212" y="102" width="30" height="58" rx="2" fill="#92400e" stroke="#f59e0b" strokeWidth="1.5" />
+              <circle cx="236" cy="132" r="2.5" fill="#fbbf24" />
+
+              {/* Right Room: Window + Wooden Wardrobe */}
+              <rect x="292" y="96" width="46" height="34" rx="3" fill="#bae6fd" fillOpacity="0.85" stroke="#cbd5e1" strokeWidth="2.5" />
+              <line x1="315" y1="96" x2="315" y2="130" stroke="#64748b" strokeWidth="2" />
+              {/* Wooden Wardrobe */}
+              <rect x="354" y="102" width="38" height="58" rx="2" fill="#78350f" stroke="#d97706" strokeWidth="1.5" />
+              <line x1="373" y1="102" x2="373" y2="160" stroke="#d97706" strokeWidth="1.5" />
             </motion.g>
 
-            {/* 1. Pipes (Light Grey / White) */}
+            {/* 1. SUB-SLAB RETICULATED PIPES (Always visible under the house) */}
             <path
-              d="M 42 98 L 42 162 L 396 162"
+              d="M 94 146 L 94 202 L 402 202"
               fill="none"
               stroke="#e2e8f0"
               strokeWidth="8"
@@ -127,7 +175,7 @@ export const DripExplainer: React.FC = () => {
 
             {/* Liquid Flowing Inside Pipes (Step >= 3) */}
             <motion.path
-              d="M 42 98 L 42 162 L 396 162"
+              d="M 94 146 L 94 202 L 402 202"
               fill="none"
               stroke="#2dd4bf"
               strokeWidth="4.5"
@@ -138,107 +186,98 @@ export const DripExplainer: React.FC = () => {
               transition={{ duration: 2.0, ease: 'easeInOut' }}
             />
 
-            {/* Seepage Drops into Soil (Step >= 3) */}
-            {[115, 175, 235, 295, 355].map((cx, i) => (
+            {/* Seepage Drops from Pipe into Soil (Step >= 3) */}
+            {[140, 195, 250, 305, 360].map((cx, i) => (
               <g key={cx}>
-                <circle cx={cx} cy={162} r="3.5" fill="#0f766e" />
+                <circle cx={cx} cy={202} r="3.5" fill="#0f766e" />
                 <motion.circle
                   cx={cx}
-                  cy={176}
+                  cy={214}
                   r="4"
                   fill="#2dd4bf"
                   initial={false}
                   animate={{
-                    opacity: step >= 3 ? [0.9, 0] : 0,
+                    opacity: step >= 3 ? [0.95, 0] : 0,
                     y: step >= 3 ? [0, 24] : 0,
                   }}
                   transition={{
-                    duration: 1.8,
+                    duration: 1.7,
                     repeat: step >= 3 && !reduce ? Infinity : 0,
-                    delay: i * 0.2,
+                    delay: i * 0.18,
                   }}
                 />
               </g>
             ))}
 
-            {/* 3. Exterior Refill Box (visible outside wall) */}
+            {/* 3. EXTERIOR JUNCTION BOX mounted on Outside Wall */}
             <rect
-              x="24"
-              y="74"
-              width="36"
-              height="38"
+              x="76"
+              y="124"
+              width="32"
+              height="36"
               rx="6"
               fill="#0f172a"
               stroke={step === 2 || step === 6 ? '#fb7185' : '#2dd4bf'}
               strokeWidth="2.5"
             />
             <circle
-              cx="42"
-              cy="93"
+              cx="92"
+              cy="142"
               r="7"
               fill={step === 2 || step === 6 ? '#f43f5e' : '#2dd4bf'}
             />
 
-            {/* Pump Hose Connecting to Box (Step 2 = Initial Pump, Step 6 = 3-5 Yr Refill) */}
+            {/* PUMP & HOSE OUTSIDE HOUSE (Step 2 = Initial Pump, Step 6 = 3-5 Yr Refill) */}
             <motion.g
               initial={false}
               animate={{ opacity: step === 2 || step === 6 ? 1 : 0 }}
               transition={{ duration: 0.4 }}
             >
+              {/* Motorized Pump Tank on Grass Outside */}
+              <rect x="14" y="146" width="34" height="40" rx="6" fill="#0d9488" stroke="#5eead4" strokeWidth="2" />
+              <rect x="20" y="138" width="22" height="8" rx="2" fill="#14b8a6" />
+              {/* Hose from Pump to Exterior Box */}
               <path
-                d="M 8 42 C 18 42, 32 54, 42 74"
+                d="M 48 162 C 62 162, 62 142, 76 142"
                 fill="none"
                 stroke="#2dd4bf"
                 strokeWidth="4"
                 strokeDasharray="6 4"
               />
-              <rect x="4" y="24" width="24" height="20" rx="4" fill="#0d9488" />
             </motion.g>
 
-            {/* Termites Approaching & Blocked (Step >= 5) */}
-            {[140, 240, 340].map((tx, idx) => (
+            {/* TERMITES CRAWLING FROM DEEP SOIL & BLOCKED AT BARRIER (Step >= 5) */}
+            {[155, 255, 355].map((tx, idx) => (
               <motion.g
                 key={tx}
                 initial={false}
                 animate={{
                   opacity: step >= 5 ? 1 : 0,
-                  y: step >= 5 ? (step >= 5 ? -18 : 0) : 0,
+                  y: step >= 5 ? -14 : 0,
                 }}
-                transition={{ duration: 1.2, delay: idx * 0.15 }}
+                transition={{ duration: 1.1, delay: idx * 0.15 }}
               >
-                <circle cx={tx} cy={244} r="6" fill="#f97316" />
-                <circle cx={tx} cy={236} r="3.5" fill="#ef4444" />
-                {/* Stop X */}
-                <line
-                  x1={tx - 6}
-                  y1={218}
-                  x2={tx + 6}
-                  y2={228}
-                  stroke="#ef4444"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
-                <line
-                  x1={tx + 6}
-                  y1={218}
-                  x2={tx - 6}
-                  y2={228}
-                  stroke="#ef4444"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                />
+                {/* Termite body & head */}
+                <ellipse cx={tx} cy={276} rx="6" ry="4" fill="#f97316" />
+                <circle cx={tx} cy={269} r="3.5" fill="#ef4444" />
+                {/* Legs */}
+                <line x1={tx - 8} y1={274} x2={tx + 8} y2={274} stroke="#fb923c" strokeWidth="1.5" />
+                <line x1={tx - 7} y1={278} x2={tx + 7} y2={278} stroke="#fb923c" strokeWidth="1.5" />
+                {/* Red Block X */}
+                <line x1={tx - 7} y1={250} x2={tx + 7} y2={260} stroke="#ef4444" strokeWidth="2.8" strokeLinecap="round" />
+                <line x1={tx + 7} y1={250} x2={tx - 7} y2={260} stroke="#ef4444" strokeWidth="2.8" strokeLinecap="round" />
               </motion.g>
             ))}
 
-            {/* Numbered Callout Circles (1=Pipes, 2=Slab, 3=Box, 4=Soil) */}
+            {/* Numbered Callout Circles (1=Pipes, 2=House Slab, 3=Outside Box, 4=Soil) */}
             {[
-              { n: '1', x: 235, y: 162 },
-              { n: '2', x: 235, y: 132 },
-              { n: '3', x: 42, y: 58 },
-              { n: '4', x: 392, y: 232 },
+              { n: '1', x: 265, y: 202 },
+              { n: '2', x: 265, y: 176 },
+              { n: '3', x: 92, y: 108 },
+              { n: '4', x: 446, y: 264 },
             ].map((c) => (
               <g key={c.n}>
-                <circle cx={c.x} cy={c.y} r="11" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2" />
+                <circle cx={c.x} cy={c.y} r="12" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2" />
                 <text
                   x={c.x}
                   y={c.y + 4}
@@ -253,48 +292,64 @@ export const DripExplainer: React.FC = () => {
             ))}
           </svg>
         ) : (
-          /* TOP FLOOR PLAN VIEW */
+          /* TOP HOUSE FLOOR PLAN VIEW (Living, Bedroom, Kitchen, Bath) */
           <svg
-            viewBox="0 0 440 270"
+            viewBox="0 0 480 300"
             role="img"
             aria-label={t('drip.viewTop')}
             className="w-full h-auto select-none"
           >
-            <rect x="0" y="0" width="440" height="270" rx="12" fill="#452c1e" />
-            {/* Concrete Plot Outline */}
+            {/* Plot Soil */}
+            <rect x="0" y="0" width="480" height="300" rx="12" fill="#452c1e" />
+
+            {/* House Concrete Floor Footprint */}
             <motion.rect
-              x="56"
-              y="26"
-              width="344"
-              height="218"
+              x="74"
+              y="28"
+              width="366"
+              height="244"
               rx="6"
-              fill={step >= 1 ? '#64748b' : '#452c1e'}
+              fill={step >= 1 ? '#475569' : '#452c1e'}
               stroke="#cbd5e1"
-              strokeWidth="4"
-              animate={{ fillOpacity: step >= 1 ? 0.55 : 0 }}
+              strokeWidth="5"
+              animate={{ fillOpacity: step >= 1 ? 0.75 : 0.15 }}
             />
-            {/* Barrier Spread Overlay */}
+
+            {/* Room Dividers (Makes it instantly recognizable as a home floor plan) */}
+            <g stroke="#94a3b8" strokeWidth="2.5" opacity={step >= 1 ? 0.85 : 0.3}>
+              <line x1="255" y1="28" x2="255" y2="272" />
+              <line x1="74" y1="150" x2="440" y2="150" />
+            </g>
+            <g fill="#e2e8f0" fontSize="11" fontWeight="600" opacity={step >= 1 ? 0.85 : 0.4}>
+              <text x="164" y="92" textAnchor="middle">LIVING ROOM</text>
+              <text x="348" y="92" textAnchor="middle">BEDROOM</text>
+              <text x="164" y="214" textAnchor="middle">KITCHEN</text>
+              <text x="348" y="214" textAnchor="middle">BATH / UTILITY</text>
+            </g>
+
+            {/* Chemical Barrier Spread under entire house */}
             <motion.rect
-              x="64"
-              y="34"
-              width="328"
-              height="202"
+              x="82"
+              y="36"
+              width="350"
+              height="228"
               rx="6"
               fill="#2dd4bf"
               initial={false}
-              animate={{ opacity: step >= 4 ? 0.32 : 0 }}
+              animate={{ opacity: step >= 4 ? 0.3 : 0 }}
               transition={{ duration: 0.8 }}
             />
-            {/* Reticulated Pipe Grid across Plot */}
+
+            {/* Reticulated Pipe Grid under all rooms */}
             <path
-              d="M 42 70 L 76 70 L 76 48 L 380 48 L 380 222 L 76 222 L 76 70 M 176 48 L 176 222 M 278 48 L 278 222 M 76 135 L 380 135"
+              d="M 52 84 L 94 84 L 94 48 L 420 48 L 420 252 L 94 252 L 94 84 M 200 48 L 200 252 M 312 48 L 312 252 M 94 150 L 420 150"
               fill="none"
               stroke="#e2e8f0"
               strokeWidth="6"
               strokeLinejoin="round"
             />
             <motion.path
-              d="M 42 70 L 76 70 L 76 48 L 380 48 L 380 222 L 76 222 L 76 70 M 176 48 L 176 222 M 278 48 L 278 222 M 76 135 L 380 135"
+              d="M 52 84 L 94 84 L 94 48 L 420 48 L 420 252 L 94 252 L 94 84 M 200 48 L 200 252 M 312 48 L 312 252 M 94 150 L 420 150"
               fill="none"
               stroke="#2dd4bf"
               strokeWidth="3.5"
@@ -303,23 +358,36 @@ export const DripExplainer: React.FC = () => {
               animate={{ pathLength: step >= 3 ? 1 : 0 }}
               transition={{ duration: 2.0, ease: 'easeInOut' }}
             />
-            {/* Exterior Box */}
-            <rect x="20" y="52" width="26" height="36" rx="5" fill="#0f172a" stroke="#2dd4bf" strokeWidth="2.5" />
-            <circle cx="33" cy="70" r="6" fill={step === 2 || step === 6 ? '#f43f5e' : '#2dd4bf'} />
+
+            {/* Exterior Refill Box Outside House Wall */}
+            <rect
+              x="28"
+              y="66"
+              width="30"
+              height="36"
+              rx="5"
+              fill="#0f172a"
+              stroke={step === 2 || step === 6 ? '#fb7185' : '#2dd4bf'}
+              strokeWidth="2.5"
+            />
+            <circle
+              cx="43"
+              cy="84"
+              r="6.5"
+              fill={step === 2 || step === 6 ? '#f43f5e' : '#2dd4bf'}
+            />
           </svg>
         )}
       </div>
 
       {/* Caption & Controls */}
       <div className="p-4 sm:p-5 bg-slate-950 border-t border-slate-800 space-y-4">
-        {/* Live Accessible Caption (>= 16px) */}
         <figcaption aria-live="polite" className="min-h-[3.2rem] flex items-center">
           <p className="text-base sm:text-lg font-semibold text-white leading-snug">
             {t(`drip.step${step + 1}`)}
           </p>
         </figcaption>
 
-        {/* Playback Controls & Tappable Step Dots */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
             <button
@@ -374,7 +442,6 @@ export const DripExplainer: React.FC = () => {
           </div>
         </div>
 
-        {/* Numbered Legend + Color Code Legend */}
         <div className="pt-3 border-t border-slate-800/80 grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-200">
           <span>{t('drip.legend1')}</span>
           <span>{t('drip.legend2')}</span>
@@ -384,7 +451,7 @@ export const DripExplainer: React.FC = () => {
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-slate-300">
           <span className="inline-flex items-center gap-1.5">
-            <span className="w-3 h-3 rounded-sm bg-[#452c1e] border border-slate-600" />
+            <span className="w-3 h-3 rounded-sm bg-[#5c3a21] border border-slate-600" />
             {t('drip.colorSoil')}
           </span>
           <span className="inline-flex items-center gap-1.5">
@@ -405,7 +472,6 @@ export const DripExplainer: React.FC = () => {
           </span>
         </div>
 
-        {/* Normal Spray vs Piping Comparison Toggle */}
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 space-y-2">
           <div className="flex gap-2">
             <button
