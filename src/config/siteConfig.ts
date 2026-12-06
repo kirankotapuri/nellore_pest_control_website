@@ -7,8 +7,9 @@ export const SITE_CONFIG = {
   hours: 'Mon – Sat · 8:00 AM – 8:00 PM',
   area: 'Nellore, Gudur, Kavali, Naidupeta & Sri City',
   googleReviewsUrl: 'https://www.google.com/maps/search/?api=1&query=Nellore+Pest+Control',
-  /** Optional n8n / Google Sheets / Zapier webhook URL for lead capture */
-  webhookUrl: '',
+  /** Google Apps Script / n8n webhook URL for lead capture */
+  webhookUrl:
+    'https://script.google.com/macros/s/AKfycbx6AWZTjHfGEm9uqAMExbnGCiGcOeYpXYOYiz0EfQq3aA0NUBq3L-LoStlgy8uF9zFp4Q/exec',
   stats: [
     { value: 10, suffix: '+', labelKey: 'stats.years', fallbackLabel: 'Years of Experience' },
     { value: 1500, suffix: '+', labelKey: 'stats.properties', fallbackLabel: 'Properties Protected' },

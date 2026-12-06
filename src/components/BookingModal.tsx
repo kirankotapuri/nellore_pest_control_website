@@ -111,6 +111,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         await fetch(webhookUrl, {
           method: 'POST',
           mode: isGoogleScript ? 'no-cors' : 'cors',
+          keepalive: true,
           headers: {
             'Content-Type': isGoogleScript ? 'text/plain;charset=utf-8' : 'application/json',
           },
@@ -118,6 +119,9 @@ export const BookingModal: React.FC<BookingModalProps> = ({
         });
       }
       trackEvent('lead_submit', { service, property, lang: i18n.language });
+      setSubmitted(true);
+    } catch {
+      // Fallback: still allow WhatsApp handoff if network request was blocked
       setSubmitted(true);
     } finally {
       setSubmitting(false);
